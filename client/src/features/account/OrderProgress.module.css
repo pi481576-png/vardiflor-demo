@@ -1,0 +1,9 @@
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.steps li { position: relative; padding-top: 20px; font-size: 0.84rem; color: var(--muted); }
+.steps li::before { content: ''; position: absolute; inset: 0 0 auto; height: 9px; border-radius: 5px; background: var(--mist); box-shadow: inset 0 1px 2px rgba(43, 38, 34, 0.2); }
+.done::before { background: var(--moss) !important; box-shadow: var(--bevel) !important; }
+.now { color: var(--ink) !important; font-weight: 700; }
+.now::before { background: var(--poppy) !important; box-shadow: var(--bevel) !important; animation: pulse 1.8s ease-in-out infinite; }
+.cancelled { color: #b3261e; font-weight: 600; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+@media (max-width: 480px) { .steps { grid-template-columns: repeat(2, 1fr); gap: 10px 6px; } }

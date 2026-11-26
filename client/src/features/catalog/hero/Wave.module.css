@@ -1,0 +1,1 @@
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(40px, 6vw, 90px); pointer-events: none; }

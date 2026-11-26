@@ -1,0 +1,10 @@
+.page { display: grid; justify-items: center; text-align: center; gap: 14px; padding-top: clamp(48px, 9vw, 110px); }
+.mark { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: var(--moss); color: var(--ink); box-shadow: var(--bevel), 0 24px 36px -16px rgba(43, 38, 34, 0.6); animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.code strong { font-family: var(--display); letter-spacing: 0.02em; padding: 4px 12px; border-radius: 10px; background: var(--sun); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+
+.page{color:var(--ink)}
+.mark{background:#fff;border:1px solid var(--line);color:var(--poppy);box-shadow:var(--depth)}
+.code strong{background:#f8eaf0;color:var(--poppy);border:1px solid #e5cad3}

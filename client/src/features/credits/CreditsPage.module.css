@@ -1,0 +1,5 @@
+.title { margin-bottom: 12px; }
+.list { display: grid; gap: 4px; margin-top: 28px; }
+.list li { display: grid; gap: 2px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+.list a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.list a:hover { color: var(--poppy-deep); }

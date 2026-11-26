@@ -1,0 +1,36 @@
+.picker { position: relative; min-width: 0; flex: none; }
+.btn { display: flex; align-items: center; gap: 10px; max-width: 320px; padding: 9px 14px 9px 8px; border-radius: 999px; color: var(--ink); text-align: left; background:#ffffff; box-shadow: inset 0 0 0 1.5px #dcc3cb, 0 8px 18px -18px rgba(42,24,18,.2); transition: box-shadow 0.15s, background 0.15s; }
+.btn:hover, .btn[aria-expanded='true'] { background: #fff; box-shadow: inset 0 0 0 2px #b48d63, 0 14px 28px -24px rgba(42,24,18,.3); }
+.pin { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #f2edf8; color: var(--poppy); }
+.text { display: grid; min-width: 0; line-height: 1.25; }
+.text strong { font-size: 0.92rem; font-weight: 700; }
+.text span { font-size: 0.8rem; color: var(--muted); }
+.text strong, .text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chev { flex: none; color: #a39a94; transition: transform 0.15s; }
+.btn[aria-expanded='true'] .chev { transform: rotate(180deg); }
+.menu {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 40; width: min(360px, calc(100vw - 32px));
+  background: #fff; color: var(--ink); border-radius: 26px; padding: 12px; border:1px solid var(--line); box-shadow: var(--depth), 0 40px 80px -20px rgba(43, 38, 34, 0.22);
+  animation: open 0.16s ease-out both; transform-origin: top left;
+}
+.menu button { display: grid; gap: 4px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 18px; font-size: 0.92rem; }
+.menu button:hover { background: var(--mist); }
+.menu button.on, .on { background: #f8e9ee; box-shadow: inset 4px 0 0 var(--poppy); }
+@keyframes open { from { opacity: 0; transform: translateY(-4px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 960px) { .picker { order: 4; flex: 1 1 100%; } .btn { max-width: none; width: 100%; } }
+
+.explain{padding:12px 16px 14px;color:var(--muted);font-size:.82rem;line-height:1.55;border-bottom:1px solid var(--line);margin-bottom:5px}
+
+.menu{background:#ffffff;border-color:#ecdde1}.menu button:hover{background:#f7ebef}.menu button.on{background:#f8e9ee}.btn{background:#ffffff;color:#741e33}.text strong{color:#741e33}
+
+
+.btn{background:#fff;color:var(--poppy);box-shadow:inset 0 0 0 1px #e9cbd2}
+.btn:hover,.btn[aria-expanded='true']{background:#fff;border-color:var(--poppy)}
+.menu{background:#fff;border-color:var(--line)}
+.menu button:hover{background:#fcf5f7}
+.menu button.on,.on{background:#f8edf1;box-shadow:inset 4px 0 0 var(--poppy)}
+.text strong{color:var(--poppy)}.text span{color:var(--muted)}
+
+/* v15 — remove residual lavender background behind location marker */
+.pin{background:#fff!important;color:#741e33!important;box-shadow:inset 0 0 0 1px #ead5db}
+.btn:hover .pin,.btn[aria-expanded='true'] .pin{background:#fff!important}

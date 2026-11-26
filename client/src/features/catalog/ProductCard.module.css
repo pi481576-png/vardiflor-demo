@@ -1,0 +1,28 @@
+.card{display:flex;flex-direction:column;min-width:0;background:#ffffff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 38px -34px rgba(42,24,18,.16)}
+.mediaWrap{position:relative}.media{position:relative;display:block;aspect-ratio:4/4.3;overflow:hidden;background:#f4efe9}.media img{transition:transform .5s}.media:hover img{transform:scale(1.04)}.badge{position:absolute;top:14px;left:14px;z-index:2}
+.add{position:absolute;right:16px;bottom:16px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;color:#fff;background:var(--poppy);box-shadow:0 14px 26px -18px rgba(111,47,40,.55);transition:transform .2s,background .2s}.add:hover{transform:scale(1.06);background:var(--poppy-deep)}
+.stepper{position:absolute;bottom:16px;right:16px;display:flex;align-items:center;background:var(--poppy);color:#fff;border-radius:14px;height:46px;box-shadow:0 14px 26px -18px rgba(111,47,40,.55)}.stepper button{height:46px;width:38px;display:grid;place-items:center}.stepper output{min-width:26px;text-align:center;font-weight:800}.stepper button:disabled{opacity:.35}
+.body{display:grid;gap:10px;padding:18px 18px 20px}.body h3{font-size:1.18rem;line-height:1.05}.body h3 a:hover{text-decoration:underline}.meta{font-size:.82rem;line-height:1.45}
+.price{display:flex;align-items:baseline;gap:10px;font-weight:800;color:var(--ink);font-size:1.28rem;margin-top:4px}.price s{color:#825864;font-size:.88rem;font-weight:500}
+@media(max-width:640px){.body{padding:15px 14px 18px}.body h3{font-size:1.02rem}.price{font-size:1.12rem}.add,.stepper{right:12px;bottom:12px}}
+
+/* Единой высоты карточки в каталоге и подборках */
+.card{height:100%}.media{aspect-ratio:4/4.4}.body{flex:1;grid-template-rows:auto auto 1fr}.price{align-self:end}
+
+
+.card{background:#fff;border-color:var(--line)}
+.media{background:#fff}
+.body{color:var(--ink)}.body h3,.price{color:var(--poppy)}
+.add,.stepper{background:var(--poppy);color:#fff}
+
+/* v14: after adding, show quantity control in the brand burgundy color */
+.stepper{background:#741e33!important;color:#fff;border-radius:14px;overflow:hidden;min-width:110px;justify-content:space-between}
+.stepper button{transition:background .2s;color:#fff;font-size:1.2rem;font-weight:700}
+.stepper button:hover:not(:disabled){background:#541527}
+.stepper output{color:#fff;line-height:1;font-size:.96rem}
+
+/* v15 — compact burgundy quantity control, white figure and subtle cream outline */
+.add,.stepper{background:#741e33!important;color:#fff!important;box-shadow:0 7px 16px rgba(76,22,38,.18)}
+.add{width:43px;height:43px;right:13px;bottom:13px;border-radius:14px}
+.stepper{height:43px;min-width:103px!important;right:13px;bottom:13px;border-radius:14px!important;border:1px solid rgba(255,255,255,.45)}
+.stepper button{width:33px;height:41px!important;font-size:1.1rem}.stepper output{min-width:24px;font-size:.94rem;font-weight:750}

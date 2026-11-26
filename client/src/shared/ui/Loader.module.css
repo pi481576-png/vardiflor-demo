@@ -1,0 +1,21 @@
+.wrap { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); }
+.block { display: flex; justify-content: center; padding: clamp(32px, 6vw, 72px) 0; width: 100%; }
+.inline { padding: 0; gap: 8px; }
+
+.bloom { animation: spin 2.6s cubic-bezier(0.45, 0.1, 0.55, 0.9) infinite; transform-origin: center; }
+.petal { fill: var(--poppy); opacity: 0.9; transform-origin: 24px 24px; animation: bloom 2.6s ease-in-out infinite; }
+.petal:nth-child(2) { animation-delay: -2.17s; }
+.petal:nth-child(3) { animation-delay: -1.73s; }
+.petal:nth-child(4) { animation-delay: -1.3s; }
+.petal:nth-child(5) { animation-delay: -0.87s; }
+.petal:nth-child(6) { animation-delay: -0.43s; }
+.core { fill: var(--sun); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bloom { 0%, 100% { opacity: 0.25; } 45% { opacity: 1; } }
+.label { font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom, .petal { animation: none; }
+  .bloom { opacity: 0.6; }
+}

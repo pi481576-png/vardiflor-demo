@@ -1,0 +1,20 @@
+[Unit]
+Description=VardiFlor Node.js backend
+After=network.target
+[Service]
+Type=simple
+User=vardiflor
+Group=vardiflor
+WorkingDirectory=/srv/vardiflor
+EnvironmentFile=/etc/vardiflor.env
+ExecStart=/usr/bin/node server/src/index.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/vardiflor/server /srv/vardiflor/backups
+ProtectHome=true
+UMask=0077
+[Install]
+WantedBy=multi-user.target

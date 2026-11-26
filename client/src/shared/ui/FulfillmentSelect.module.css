@@ -1,0 +1,10 @@
+.root{position:relative;width:100%;min-width:0;isolation:isolate}
+.trigger{background:#fff;border:1px solid #d9c6cd;min-height:53px;border-radius:19px;width:100%;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:11px 16px;text-align:left;font:inherit;color:var(--ink);box-shadow:0 10px 22px -20px rgba(74,32,50,.3);transition:border-color .2s,box-shadow .2s}
+.trigger span:first-child{min-width:0;line-height:1.4;font-size:.91rem}
+.trigger:hover,.trigger[aria-expanded=true]{border-color:#9c7385;box-shadow:0 0 0 3px rgba(128,81,106,.1)}
+.chevron{font-size:1.55rem;line-height:1;transition:transform .18s;color:var(--poppy);flex:none}
+.chevron.open{transform:rotate(180deg)}
+.menu{position:absolute;z-index:50;top:calc(100% + 8px);left:0;width:100%;min-width:260px;background:white;border:1px solid #e3d6da;border-radius:20px;box-shadow:0 22px 50px -24px rgba(66,24,42,.35);padding:7px;display:grid;gap:4px}
+.option{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border-radius:13px;width:100%;padding:12px 14px;color:var(--ink);font-size:.9rem;line-height:1.4;transition:background .15s}
+.option:hover,.option:focus-visible{background:#f5eef1}.active{background:#f7f0f3;font-weight:700;color:var(--poppy)}
+@media(max-width:420px){.menu{min-width:0}.option{font-size:.86rem}}

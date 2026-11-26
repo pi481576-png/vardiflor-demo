@@ -1,0 +1,41 @@
+.head { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--lilac); font-family: var(--display); font-weight: 600; font-size: 1.6rem; box-shadow: var(--bevel), 0 14px 24px -10px rgba(138, 37, 49, 0.4); }
+.title { margin-bottom: 20px; }
+.empty { display: grid; justify-items: start; gap: 14px; padding: 28px; border-radius: var(--r-md); background: #fff; box-shadow: var(--depth); }
+.orders { display: grid; gap: 20px; }
+.order { display: grid; gap: 18px; padding: 26px; border-radius: var(--r-md); background: #fff; box-shadow: var(--depth); }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.code { font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; }
+.sum { font-weight: 700; font-size: 1.15rem; }
+.items { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.items li { padding: 6px 12px; border-radius: 999px; background: var(--mist); font-size: 0.88rem; }
+
+.help{margin:-14px 0 30px;color:var(--muted);max-width:78ch}.orderItem{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.reviewUnit{min-width:0}.reviewToggle{font-weight:700;color:var(--poppy);font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+.reviewDone{color:#6e6473;font-size:.8rem;font-weight:600}
+.reviewForm{display:grid;gap:12px;background:#ffffff;border:1px solid #ecdde1;border-radius:16px;padding:20px;width:min(400px,80vw);margin-top:12px;box-shadow:var(--depth)}
+.reviewForm label{display:grid;gap:6px;font-weight:600;font-size:.85rem}
+.reviewForm textarea{width:100%;border:1px solid #e2d9e9;background:#ffffff;padding:13px;border-radius:12px;resize:vertical}
+.stars{display:flex;gap:7px}.stars button{font-size:1.8rem;line-height:1}
+.fileUpload{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px!important;cursor:pointer;padding:12px;border-radius:12px;border:1px solid #e2d9e9;background:#fff}
+.fileUpload span{padding:8px 12px;border-radius:10px;background:#f3e8d5;font-weight:700}.fileUpload small{color:var(--muted);overflow-wrap:anywhere}
+.fileInput{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+.claimBox{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:18px;margin:24px 0}.claimBox>div{flex:1 1 250px}.claimBox input{border:1px solid var(--line);border-radius:12px;padding:12px 14px;flex:1 1 220px;background:#fff}.claimBox .err-box{flex-basis:100%}
+
+/* v9: reviews must not expand within the pill-shaped order item */
+.items{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:12px}
+.items>li{display:flex!important;flex-direction:column;align-items:stretch!important;padding:15px!important;border-radius:16px!important;background:#faf8f7!important;border:1px solid var(--line);min-width:0}
+.reviewUnit{display:block;width:100%;min-width:0}.reviewToggle{padding:9px 0;text-align:left}
+.reviewForm{position:relative;width:100%!important;max-width:100%!important;min-width:0;box-sizing:border-box;padding:16px!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:16px;margin:10px 0 0;box-shadow:none}
+.reviewForm textarea{background:#fff;width:100%;max-width:100%;box-sizing:border-box}.reviewForm .btn{white-space:normal}
+.head{flex-wrap:wrap}.order{overflow:hidden}.orderItem span{overflow-wrap:anywhere}
+@media(max-width:650px){.head{gap:12px}.order{padding:18px}.orders{min-width:0}}
+
+
+/* v13: account cards and review forms */
+ 
+
+.reviewForm{background:#fff;border-color:var(--line);color:var(--ink)}
+.items>li{background:#fff!important;border-color:var(--line)}
+.reviewForm textarea{background:#fff;border-color:var(--line)}

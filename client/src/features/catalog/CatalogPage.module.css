@@ -1,0 +1,22 @@
+.title { margin-bottom: 28px; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.filters { display: flex; gap: 10px; flex-wrap:wrap; }
+.filters select { appearance:none; padding: 12px 42px 12px 18px; border-radius: 999px; border: 1.5px solid var(--line); background:linear-gradient(180deg,#fff,#ffffff); box-shadow: inset 0 2px 4px rgba(43, 38, 34, 0.05); background-image:linear-gradient(45deg,transparent 50%,#a89082 50%),linear-gradient(135deg,#a89082 50%,transparent 50%); background-position:calc(100% - 18px) calc(50% - 2px),calc(100% - 12px) calc(50% - 2px); background-size:6px 6px,6px 6px; background-repeat:no-repeat; }
+.count { margin-block: 20px 28px; }
+.empty { display: grid; gap: 14px; justify-items: start; padding: 28px; border-radius: var(--r-md); background: #fff; box-shadow: var(--depth); margin-bottom: 28px; }
+.subsections{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 8px}
+@media(max-width:760px){.filters{width:100%}.filters select{flex:1 1 180px}}
+
+.filter{position:relative;min-width:158px}.filterButton{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;background:#fff;color:var(--ink);padding:12px 16px;border:1px solid var(--line);border-radius:18px;font-size:.91rem;min-height:48px;transition:background .15s,border-color .15s}.filterButton:hover,.filterButton[aria-expanded="true"]{background:#f9f5f0;border-color:#caa78d}.filterChevron{font-size:1.3rem;line-height:1;color:#947567}.filterMenu{position:absolute;left:0;top:calc(100% + 8px);z-index:20;width:max(100%,215px);max-height:310px;overflow-y:auto;border:1px solid var(--line);border-radius:20px;padding:7px;background:#fff;box-shadow:0 18px 44px -24px #482f2b59}.filterMenu button{width:100%;padding:12px 14px;text-align:left;border-radius:13px;font-size:.91rem}.filterMenu button:hover,.filterMenu button.selected{background:#fcf4f6}.filterMenu button.selected{box-shadow:inset 3px 0 0 var(--poppy);font-weight:700}
+@media(max-width:760px){.filter{flex:1 1 160px}.filterMenu{width:100%}}
+
+.nested{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0 0;border-top:1px solid var(--line)}.nested>span{font-weight:700;color:var(--muted);font-size:.88rem;margin-right:7px}
+
+/* Селекты: ровное центрирование стрелки по правому краю, без смещения вниз. */
+.filterButton{position:relative;padding:13px 42px 13px 19px;min-height:52px;border-radius:16px;justify-content:flex-start;line-height:1.25}.filterButton>span:first-child{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.filterChevron{position:absolute;right:17px;top:50%;transform:translateY(-50%);width:16px;height:16px;font-size:0;display:flex;align-items:center;justify-content:center}.filterChevron:after{content:'';display:block;width:7px;height:7px;border-right:1.7px solid #741e33;border-bottom:1.7px solid #741e33;transform:translateY(-2px) rotate(45deg)}.filterButton[aria-expanded=true] .filterChevron:after{transform:translateY(2px) rotate(225deg)}
+
+
+.filters select,.filterButton,.filterMenu{background-color:#fff;color:var(--poppy);border-color:var(--line)}
+.filterButton:hover,.filterButton[aria-expanded="true"]{background:#fcf7f9;border-color:#b78b9b}
+.filterMenu button:hover,.filterMenu button.selected{background:#f9eff2;color:var(--poppy)}
+.filterChevron:after{border-color:var(--poppy)}

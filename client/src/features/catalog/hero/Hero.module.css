@@ -1,0 +1,59 @@
+.hero{background:#fff;padding:22px 0 0}
+.shell{display:grid;grid-template-columns:1fr 1.08fr;min-height:510px;align-items:center;gap:clamp(26px,4vw,55px)}
+.copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:23px;padding:clamp(12px,3vw,20px) 0;position:relative;z-index:2}
+.kicker{display:flex;align-items:center;gap:10px;font-size:.76rem;font-weight:800;letter-spacing:.18em;color:var(--poppy)}
+.dot{height:9px;width:9px;background:var(--poppy);border-radius:50%}
+.copy h1{font-size:clamp(3rem,5.2vw,5.2rem);line-height:1.04;max-width:11.5ch;letter-spacing:-.04em}
+.copy h1 em{color:var(--poppy);font-style:normal}
+.copy>p{max-width:45ch;color:var(--muted);font-size:clamp(1rem,1.3vw,1.1rem)}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.notes{display:flex;flex-wrap:wrap;gap:15px;font-size:.85rem;font-weight:600;color:var(--muted);margin-top:8px}
+.visual{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:500px;border-radius:28px;background:#fff;border:1px solid #eadfe2;box-shadow:0 22px 50px -42px rgba(87,31,50,.28)}
+.logoStage{width:min(74%,370px);aspect-ratio:1;display:grid;place-items:center;position:relative;z-index:1;animation:logoAppear 1.25s cubic-bezier(.2,.7,.25,1) both}
+.heroLogo{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 18px 22px rgba(92,22,44,.15))}
+.lightOrbit{position:absolute;inset:10%;border-radius:50%;border:1px solid rgba(116,30,51,.12);box-shadow:0 0 0 16px rgba(116,30,51,.022);animation:lightPulse 6.5s ease-in-out infinite;pointer-events:none}
+.visual:before{content:'';position:absolute;width:36%;height:180%;top:-45%;left:-65%;transform:rotate(21deg);background:linear-gradient(90deg,transparent,rgba(210,167,112,.13),transparent);filter:blur(12px);animation:lightGlide 9s ease-in-out infinite;pointer-events:none;z-index:2}
+.visual:after{content:'✦';position:absolute;right:12%;top:20%;color:#c8a16b;font-size:24px;line-height:1;animation:twinkle 4s ease-in-out infinite;pointer-events:none}
+.heroSignature{position:absolute;bottom:22px;left:12px;right:12px;z-index:3;text-align:center;color:var(--poppy);font-size:.9rem;letter-spacing:.04em;font-weight:600;animation:captionAppear 1.3s .4s ease-out both}
+.heroSignature span{color:#bd955e}
+.storeLine{font-size:1.06rem;line-height:1.7;color:var(--muted);text-align:center;padding:22px 14px 12px;max-width:980px;margin:auto}
+.storeLine strong{color:var(--poppy)}
+@keyframes logoAppear{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes captionAppear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes lightGlide{0%,15%{left:-65%}62%,100%{left:130%}}
+@keyframes lightPulse{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.02)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.9;transform:scale(1.1)}}
+@media(max-width:950px){.shell{grid-template-columns:1fr}.copy{order:1}.visual{order:2;min-height:390px}.copy h1{max-width:14ch}.logoStage{width:min(70%,310px)}}
+@media(max-width:520px){.copy{gap:17px}.copy h1{font-size:2.65rem}.actions{width:100%}.actions a{flex:1;white-space:normal;padding:12px 10px;font-size:.86rem}.visual{min-height:330px}.logoStage{width:min(69%,225px)}.heroSignature{font-size:.77rem;bottom:13px}}
+@media(prefers-reduced-motion:reduce){.lightOrbit,.visual:before,.visual:after,.logoStage,.heroSignature{animation:none!important}}
+
+/* v14: refined layered light/glints, all contained inside the hero */
+.visual{overflow:hidden;isolation:isolate}
+.logoStage{animation:logoAppear 1.25s cubic-bezier(.2,.7,.25,1) both,logoDrift 7s 1.3s ease-in-out infinite}
+.lightOrbit{border-style:dashed;animation:lightPulse 6.5s ease-in-out infinite,slowRotate 55s linear infinite}
+.visual:after{text-shadow:0 0 22px rgba(200,161,107,.55);animation:twinkle 4s ease-in-out infinite}
+@keyframes logoDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes slowRotate{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.logoStage,.lightOrbit,.visual:before,.visual:after{animation:none!important}}
+
+/* v15 — subtle independent glints, all confined within the hero card */
+.starField{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.star{position:absolute;display:block;color:#c8a16b;opacity:0;font-size:18px;line-height:1;animation:starGleam 5.8s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(200,161,107,.18))}
+.star1{left:11%;top:16%;animation-delay:-.2s}.star2{left:80%;top:13%;font-size:23px;animation-delay:-2.1s}
+.star3{left:9%;top:53%;font-size:13px;animation-delay:-4.2s}.star4{left:86%;top:59%;font-size:17px;animation-delay:-1.2s}
+.star5{left:18%;top:82%;font-size:14px;animation-delay:-3.4s}.star6{left:76%;top:80%;font-size:20px;animation-delay:-.9s}
+.star7{left:49%;top:9%;font-size:12px;animation-delay:-2.8s}.star8{left:51%;top:86%;font-size:13px;animation-delay:-5.1s}
+@keyframes starGleam{0%,20%,100%{opacity:0;transform:scale(.65) rotate(-12deg)}35%,55%{opacity:.92;transform:scale(1) rotate(12deg)}70%{opacity:.2;transform:scale(.8)}}
+/* Reduce total composition size without touching the original asset */
+.logoStage{width:min(68%,330px)}
+@media(max-width:950px){.logoStage{width:min(66%,285px)}}
+@media(max-width:520px){.logoStage{width:min(63%,215px)}}
+@media(prefers-reduced-motion:reduce){.star{animation:none!important;opacity:.45}}
+
+/* v16 additional discreet gold twinkles, kept inside the hero */
+.star9{left:5%;top:32%;font-size:10px;animation-delay:-1.7s}
+.star10{left:93%;top:40%;font-size:12px;animation-delay:-3.9s}
+.star11{left:32%;top:6%;font-size:10px;animation-delay:-4.6s}
+.star12{left:70%;top:7%;font-size:13px;animation-delay:-2.3s}
+.star13{left:29%;top:91%;font-size:12px;animation-delay:-.5s}
+.star14{left:87%;top:89%;font-size:9px;animation-delay:-3.1s}

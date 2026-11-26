@@ -1,0 +1,14 @@
+.hero { position: relative; overflow: hidden; }
+.grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(24px, 5vw, 64px); align-items: center; padding-block: clamp(40px, 6vw, 80px); }
+.art { position: relative; color: var(--poppy); display: grid; place-items: center; }
+.art svg { position: relative; width: min(100%, 460px); height: auto; overflow: visible; }
+.sun { position: absolute; width: min(86%, 400px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3cf, #fbe29a 70%, #f7d57a); opacity: 0.65; animation: breathe 7s ease-in-out infinite; }
+.draw { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s ease-out forwards, appear 0.9s ease-out forwards; }
+.stems .draw { animation-delay: 0.2s; }
+.leaves .draw { animation-delay: 1s; }
+.art svg > .draw, .art svg > g:not(.stems):not(.leaves) .draw { animation-delay: 1.3s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+@keyframes breathe { 50% { transform: scale(1.05); } }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .art svg { width: min(100%, 340px); } }
+@media (prefers-reduced-motion: reduce) { .draw { animation: none; opacity: 1; stroke-dashoffset: 0; } .sun { animation: none; } }

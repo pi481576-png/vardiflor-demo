@@ -1,0 +1,127 @@
+.empty { display: grid; justify-items: start; gap: 16px; }
+.title { margin-bottom: 32px; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: clamp(28px, 4vw, 56px); align-items: start; }
+
+/* Список: строки-полосы, как в бумажном бланке заказа */
+.list { display: grid; gap: 2px; padding: 0 0 18px; border-radius: var(--r-md) var(--r-md) 0 0; }
+.row {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  padding: 18px 18px 18px 4px; background: #fff; box-shadow: inset 0 -1px 0 var(--line);
+}
+.row:first-child { border-radius: var(--r-md) var(--r-md) 0 0; }
+.row:last-child { box-shadow: none; }
+.art { width: 96px; height: 96px; border-radius: var(--r-sm); overflow: hidden; }
+.info { display: grid; gap: 6px; min-width: 0; }
+.name { font-weight: 600; color: var(--ink); justify-self: start; max-width: 100%; }
+.name:hover { color: var(--deep); }
+.rowFoot { display: flex; align-items: center; gap: 16px; margin-top: 4px; flex-wrap: wrap; }
+.qty { display: flex; align-items: center; gap: 2px; padding: 0 6px; height: 38px; border-radius: 999px; background: var(--mist); }
+.qty button:not(:global(.link-btn)) {
+  width: 30px; height: 30px; border-radius: 50%; background: #fff; font-size: 1.1rem; line-height: 1;
+  box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow 0.15s;
+}
+.qty button:not(:global(.link-btn)):hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.qty button:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty span { min-width: 26px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sum { justify-self: end; font-weight: 700; font-family: var(--display); font-size: 1.15rem; white-space: nowrap; }
+.ghost { opacity: 0.4; }
+
+/* Чек: правая колонка как отрывной талон */
+.checkout {
+  position: sticky; top: 130px; overflow: hidden;
+  display: grid; gap: 18px; padding: 26px 28px;
+  border-radius: var(--r-lg); background: #fff; box-shadow: var(--depth), 0 36px 60px -24px rgba(43, 38, 34, 0.6);
+}
+.checkout::before, .checkout::after {
+  content: ''; position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line); top: 22px;
+}
+.checkout::before { left: -13px; }
+.checkout::after { right: -13px; }
+.checkoutTitle { font-size: 1.3rem; letter-spacing: -0.02em; }
+.checkoutBody { display: grid; gap: 14px; }
+.counting { font-style: italic; }
+
+.totals { display: grid; gap: 2px; }
+.totals > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; color: var(--muted); }
+.totals > div:not(.total) { border-bottom: 1px dashed var(--line); }
+.totals > .sale dd { color: var(--poppy-deep); }
+.total { color: var(--ink) !important; font-weight: 700; font-size: 1.25rem; padding-top: 12px !important; border-bottom: none !important; font-family: var(--display); }
+.total dd { font-size: 1.25rem; }
+
+.promo { display: flex; gap: 8px; }
+.promo input { flex: 1; min-width: 0; padding: 11px 16px; border: none; border-radius: 999px; background: var(--mist); color: var(--ink); }
+.promo input:focus-visible { outline: 3px solid var(--poppy); outline-offset: 2px; }
+.promo input::placeholder { color: var(--muted); }
+.bad { color: #b3261e; font-size: 0.86rem; }
+.cta { box-shadow: var(--bevel), 0 12px 22px -10px var(--poppy); }
+
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .checkout { position: static; }
+}
+@media (max-width: 560px) {
+  .row { grid-template-columns: 76px minmax(0, 1fr); padding: 14px 10px 14px 2px; }
+  .art { width: 76px; height: 76px; }
+  .sum { grid-column: 1 / -1; justify-self: start; padding-left: calc(76px + 18px); margin-top: -6px; }
+}
+
+.addonEditor{margin-top:8px;font-size:.87rem;max-width:100%}.addonEditor summary{cursor:pointer;color:#42674e;font-weight:700}.addonOptions{display:grid;gap:9px;background:#ffffff;padding:14px;border-radius:12px;margin-block:10px}.addonOptions label{display:flex;align-items:center;gap:8px;line-height:1.3}.addonOptions input{accent-color:#335b44}
+
+/* Компактные дополнения в стиле фирменных селектов */
+.addonEditor{margin-top:12px;font-size:.9rem;max-width:460px;width:100%}
+.addonEditor summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:11px 14px;border:1px solid #ecdde1;border-radius:15px;color:var(--ink);background:#ffffff;font-weight:700;list-style:none}
+.addonEditor summary::-webkit-details-marker{display:none}.addonEditor summary:hover,.addonEditor[open] summary{border-color:#b88d9f;background:#fff6f8}
+.addonTrigger{display:flex;align-items:center;gap:10px;min-width:0}.addonTrigger span:nth-child(2){display:grid;gap:2px}.addonTrigger small{font-size:.75rem;color:var(--muted);font-weight:500}
+.addonIcon{display:grid;place-items:center;border-radius:50%;width:28px;height:28px;background:#f1ebef;color:#741e33;flex:none}
+.chevron{font-size:1.5rem;color:#741e33;line-height:1;transform:translateY(-3px);transition:transform .2s}.addonEditor[open] .chevron{transform:rotate(180deg) translateY(2px)}
+.addonOptions{display:grid;gap:3px;background:#ffffff;padding:8px;margin:8px 0 2px;border:1px solid #ecdde1;border-radius:15px;box-shadow:var(--depth)}
+.addonOptions label{display:flex;align-items:center;gap:10px;line-height:1.4;padding:10px 11px;border-radius:9px;cursor:pointer}.addonOptions label:hover{background:#fff8fa}
+.addonOptions input{width:17px;height:17px;accent-color:var(--poppy)}
+.priceBreakdown{display:grid;gap:7px;min-width:195px;width:min(260px,100%);justify-self:end;font-size:.84rem}
+.priceBreakdown>div{display:flex;align-items:start;justify-content:space-between;gap:12px}.priceBreakdown span{color:var(--muted)}.priceBreakdown b{font-weight:650;white-space:nowrap}
+.priceBreakdown .extraPrice{font-size:.83rem}.priceBreakdown .lineTotal{border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-size:.92rem}.lineTotal span{color:var(--ink)!important;font-weight:650}.lineTotal strong{white-space:nowrap;color:var(--poppy)}
+@media(max-width:860px){.row{grid-template-columns:85px minmax(0,1fr)}.priceBreakdown{grid-column:2;justify-self:stretch;width:100%;max-width:380px}}
+@media(max-width:560px){.row{grid-template-columns:76px minmax(0,1fr)}.priceBreakdown{grid-column:1/-1;max-width:none;padding:10px 6px 4px}.addonEditor{max-width:100%}}
+
+.addonChoice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:12px;flex-wrap:wrap}.addonChoice:hover{background:var(--mist)}.addonChoice label{display:flex;align-items:center;gap:9px;cursor:pointer;flex:1 1 145px;line-height:1.35}.addonChoice label span{display:grid;font-weight:600}.addonChoice label small{font-size:.78rem;color:var(--muted);font-weight:400}.addonQty{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}.addonQty button{height:28px;width:28px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-weight:700}.addonQty button:disabled{opacity:.35}.addonQty output{font-size:.86rem;font-weight:700;min-width:16px;text-align:center}
+
+.fulfillmentLabel{font-size:.85rem;font-weight:700;color:var(--ink)}.fulfillmentSelect{display:block;width:100%;padding:14px 46px 14px 18px;border:1px solid #cdb6bf;background:#fff;color:var(--ink);font:inherit;font-size:.94rem;line-height:1.35;border-radius:20px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#741e33 50%),linear-gradient(135deg,#741e33 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;box-shadow:0 10px 20px -16px rgba(81,34,49,.35), inset 0 0 0 1px rgba(255,255,255,.55);transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease}.fulfillmentSelect:hover{border-color:#b88d9f}.fulfillmentSelect:focus-visible{outline:none;border-color:#8d5268;box-shadow:0 0 0 4px rgba(141,82,104,.14),0 10px 20px -16px rgba(81,34,49,.35)}
+
+/* v7: раскрывающийся список компактный даже при семи дополнениях */
+.addonEditor{max-width:365px;width:100%}
+.addonOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:300px;overflow-y:auto;overscroll-behavior:contain;padding:10px;border-radius:14px;background:#ffffff;border:1px solid var(--line)}
+.addonChoice{display:grid;align-content:start;gap:6px;padding:7px 8px;border:1px solid transparent;flex-wrap:nowrap}
+.addonChoice:hover{background:#fff8fa;border-color:var(--line)}
+.addonChoice label{padding:0;min-width:0;flex:none;font-size:.83rem;gap:7px}
+.addonChoice label small{font-size:.72rem;line-height:1.3}
+.addonQty{justify-self:start}
+.fulfillmentSelect{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7b3641 50%),linear-gradient(135deg,#7b3641 50%,transparent 50%);background-position:calc(100% - 21px) 49%,calc(100% - 15px) 49%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:39px;min-height:52px;border-radius:15px;background-color:#fff}
+@media(max-width:610px){.addonOptions{grid-template-columns:1fr;max-height:250px}}
+
+/* v9 — clean paper cards instead of perforated tickets */
+.checkout{box-shadow:var(--depth);border:1px solid var(--line);border-radius:24px}
+.checkout::before,.checkout::after{display:none!important}
+.item,.items>li{border-radius:18px;overflow:hidden}
+
+.addonIcon{background:#f7eff3;color:var(--poppy)}
+.addonChoice:hover{background:#f7f4f6}.addonQty button{background:#f8f4f6}
+
+
+.row,.checkout{background:#fff;color:var(--ink);border-color:var(--line)}
+.checkout{box-shadow:var(--depth)}
+.checkoutTitle,.total,.lineTotal strong{color:var(--poppy)!important}
+.addonEditor summary,.addonEditor[open] summary{background:#fff;color:var(--poppy);border:1px solid var(--line)}
+.addonEditor summary:hover{background:#fff8fa;border-color:#caa7b1}
+.addonOptions{background:#fff!important;border-color:var(--line)!important}
+.addonChoice,.addonChoice label{color:var(--ink)}
+.addonChoice:hover,.addonOptions label:hover{background:#faf3f5!important}
+.addonIcon,.addonQty button{background:#faf0f3;color:var(--poppy)}
+.chevron{color:var(--poppy)}
+.fulfillmentSelect{background-color:#fff;border-color:var(--line);color:var(--poppy)}
+.promo input{background:#fff;border:1px solid var(--line)}
+
+.offerConsent{display:flex;align-items:flex-start;gap:11px;font-size:.86rem;line-height:1.5;color:var(--ink);cursor:pointer;padding:14px;border:1px solid var(--line);background:#fff;border-radius:15px}
+.offerConsent input{width:19px;height:19px;flex:none;accent-color:var(--poppy);margin-top:2px;cursor:pointer}
+.offerConsent a{color:var(--poppy);font-weight:700;text-decoration:underline;text-underline-offset:3px}

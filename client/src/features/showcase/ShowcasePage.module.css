@@ -1,0 +1,13 @@
+.wrap { padding-top: clamp(24px, 4vw, 48px); }
+.empty { display: grid; gap: 12px; justify-items: start; }
+.head { display: grid; gap: 14px; margin-bottom: 40px; }
+.title { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.sub { color: var(--muted); }
+.sub a { color: inherit; text-decoration-color: var(--line); }
+.sub a:hover { text-decoration-color: var(--poppy); }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+.tabs a { cursor: pointer; font: inherit; }
+.tabs a.on { background: var(--poppy); color: #fff; box-shadow: var(--bevel); }
+.block { margin-bottom: clamp(32px, 5vw, 56px); }
+.blockHead { display: grid; gap: 6px; margin-bottom: 22px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }

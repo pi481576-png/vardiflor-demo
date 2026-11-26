@@ -1,0 +1,10 @@
+.petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.petals i { position: absolute; top: -40px; border-radius: 150% 0 150% 0; opacity: 0.95; animation: fall linear infinite; }
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.95; }
+  50% { transform: translate(var(--sway), 300px) rotate(180deg); }
+  92% { opacity: 0.95; }
+  100% { transform: translate(calc(var(--sway) * -0.5), 640px) rotate(360deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .petals { display: none; } }

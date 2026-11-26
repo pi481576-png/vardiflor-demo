@@ -1,0 +1,65 @@
+.crumbs { margin-bottom: 24px; }
+.crumbs a:hover { text-decoration: underline; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+
+/* Фото как есть: чистый скруглённый кадр, без подложки и обводки */
+.gallery { position: sticky; top: 130px; }
+.photo { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-lg); overflow: hidden; }
+
+.info { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.desc { font-size: 1.05rem; line-height: 1.65; max-width: 56ch; }
+.opts { border: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.opts legend { font-weight: 600; margin-bottom: 10px; }
+.opt { position: relative; padding: 10px 18px; border-radius: 999px; cursor: pointer; font-size: 0.92rem; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line); transition: box-shadow 0.15s, background 0.15s; }
+.opt:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt:focus-within { outline: 3px solid var(--sun); outline-offset: 2px; }
+.on, .on:hover { background: var(--moss); color: var(--ink); box-shadow: var(--bevel); }
+
+.buy { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-top: 8px; padding: 20px 24px; border-radius: var(--r-md); background: #fff; box-shadow: var(--depth); }
+.price { display: flex; align-items: baseline; gap: 12px; font-family: var(--display); font-weight: 600; font-size: 1.9rem; letter-spacing: -0.04em; }
+.price s { font-family: var(--body); font-weight: 400; font-size: 1rem; color: var(--muted); letter-spacing: 0; }
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.block { margin-top: clamp(48px, 7vw, 88px); }
+.block h2 { margin-bottom: 24px; }
+.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.reviews li { display: grid; gap: 8px; padding: 22px; border-radius: var(--r-md); background: #fff; box-shadow: var(--depth); align-content: start; }
+.stars { color: #946b51; letter-spacing: 2px; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .gallery { position: relative; top: 0; }
+}
+
+.mainPhoto{width:100%;height:100%;object-fit:cover}.arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:49px;height:49px;background:#fffffff0;border-radius:50%;font-size:2.4rem;line-height:1;color:#244b37;box-shadow:0 7px 22px #14281930}.arrow:hover{background:#e4eddf}.prev{left:16px}.next{right:16px}.counter{position:absolute;bottom:16px;right:18px;background:#ffffffea;padding:6px 12px;border-radius:9px;font-size:.85rem;font-weight:700}.thumbs{display:flex;gap:10px;overflow-x:auto;padding:11px 0}.thumbs button{flex:0 0 76px;height:76px;border-radius:12px;overflow:hidden;border:3px solid transparent}.thumbs button.activeThumb{border-color:#365e46}.thumbs img{width:100%;height:100%;object-fit:cover}
+
+.unavailable{padding:15px 18px;border:1px solid #e7cdd5;border-radius:13px;background:#fff8fa;color:#61282f;font-weight:600}
+
+/* Reviews: consistent compact cards; a single review stays at the left, never stretches. */
+.reviewSliderWrap{position:relative;max-width:1200px;margin:0;padding:0;min-width:0}
+.reviews{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 56px)/5);gap:14px;margin:0;padding:4px 2px 12px;list-style:none;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.reviews::-webkit-scrollbar{display:none}
+.reviews li{scroll-snap-align:start;min-width:0;min-height:154px;height:auto;max-height:310px;overflow-y:auto;padding:15px!important;display:flex;flex-direction:column;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:none;overflow-wrap:anywhere}
+.reviews li p{margin:0;overflow-wrap:anywhere;max-width:100%}
+.reviewPhoto{width:100%;height:118px;max-height:118px;object-fit:cover;border-radius:11px}
+.stars{color:#b78b57;letter-spacing:2px}
+.reviewArrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:43px;height:43px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--poppy);border:1px solid var(--line);box-shadow:0 8px 18px -14px rgba(90,30,50,.4);cursor:pointer;line-height:1}
+.reviewArrow svg{display:block;width:20px;height:20px;flex:none}
+.reviewLeft{left:-53px}.reviewRight{right:-53px}
+.reviewShort .reviews{overflow-x:visible}
+.crumbs{font-size:1.02rem;color:var(--poppy)}.crumbs a{color:var(--poppy)}
+.opt{background:#fff;color:var(--poppy)}.on,.on:hover{background:#f8eef1;color:var(--poppy);box-shadow:inset 0 0 0 1px var(--line)}
+.arrow{color:var(--poppy);background:#fff}.arrow:hover{background:#fbf3f5}
+.thumbs button.activeThumb{border-color:var(--poppy)}
+.unavailable{background:#fbf4f6;border-color:#e4cbd3;color:var(--poppy)}
+.buy{background:#fff;color:var(--ink)}
+@media(max-width:1180px){.reviews{grid-auto-columns:calc((100% - 42px)/4)}}
+@media(max-width:850px){.reviews{grid-auto-columns:calc((100% - 28px)/3)}}
+@media(max-width:700px){.reviewSliderWrap{padding-inline:42px}.reviews{grid-auto-columns:minmax(200px,80%)}.reviewShort{padding-inline:0}.reviewShort .reviews{grid-auto-columns:minmax(200px,80%)}.reviewLeft{left:0}.reviewRight{right:0}}
+
+/* v15 — matching interactive quantity stepper for product detail */
+.productQty{display:flex;align-items:center;justify-content:space-between;min-width:148px;height:49px;overflow:hidden;border-radius:14px;background:#741e33;color:#fff;border:1px solid #741e33;box-shadow:0 8px 22px -15px rgba(77,20,39,.4)}
+.productQty button{height:100%;width:49px;display:grid;place-items:center;font-size:1.25rem;font-weight:700;color:#fff;transition:background .2s}
+.productQty button:hover:not(:disabled){background:#561426}.productQty button:disabled{opacity:.35;cursor:not-allowed}
+.productQty output{color:#fff;font-weight:750;font-size:1rem;text-align:center;min-width:30px;font-variant-numeric:tabular-nums}

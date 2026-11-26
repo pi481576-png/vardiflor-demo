@@ -1,0 +1,16 @@
+.rowWrap { position: relative; }
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px 22px;
+}
+.cell { min-width: 0; }
+.skeleton {
+  aspect-ratio: 3 / 4.6; border-radius: var(--r-lg);
+  background: linear-gradient(100deg, var(--mist) 40%, #fff 50%, var(--mist) 60%);
+  background-size: 200% 100%; animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (max-width: 1200px) { .row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 920px) { .row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } }
